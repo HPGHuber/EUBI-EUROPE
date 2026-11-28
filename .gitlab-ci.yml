@@ -1,0 +1,28 @@
+stages:
+  - verify
+  - security
+
+default:
+  image: node:22-bookworm
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@9.15.0 --activate
+    - pnpm install --no-frozen-lockfile
+
+verify:
+  stage: verify
+  script:
+    - pnpm test
+    - pnpm build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+dependency-audit:
+  stage: security
+  script:
+    - pnpm audit --audit-level high
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
