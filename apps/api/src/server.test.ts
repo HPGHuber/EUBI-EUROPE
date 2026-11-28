@@ -1,0 +1,3 @@
+import {describe,it,expect} from "vitest";
+import {evaluateGermanyDemo} from "./policy/germany-demo.js";
+describe("Germany demo policy",()=>{it("never creates a legal entitlement",()=>{const result=evaluateGermanyDemo({countryCode:"DE",programCode:"EUBI-DE-DEMO",verifiedClaims:["age_over_18"]});expect(result.decision).toBe("SIMULATION_ONLY");expect(result.legalEntitlement).toBe(false);expect(result.illustrativeMonthlyAmount?.amountMinor).toBe(100000)});it("rejects unknown programs",()=>{const result=evaluateGermanyDemo({countryCode:"DE",programCode:"UNKNOWN",verifiedClaims:["age_over_18"]});expect(result.decision).toBe("NOT_ELIGIBLE");expect(result.legalEntitlement).toBe(false)})});
