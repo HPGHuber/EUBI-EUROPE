@@ -1,0 +1,1 @@
+{"name":"eubi-europe","private":true,"version":"0.1.0","packageManager":"pnpm@9.15.0","scripts":{"dev":"pnpm --parallel --filter @eubi/api --filter @eubi/web dev","build":"pnpm -r build","test":"pnpm --filter @eubi/api test","lint":"pnpm -r lint"},"engines":{"node":">=22"}}
