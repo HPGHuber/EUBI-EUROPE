@@ -1,0 +1,50 @@
+openapi: 3.1.0
+info:
+  title: EUBI Europe API
+  version: 0.1.0
+  description: Simulation-only reference API. No endpoint creates a legal entitlement or transfers funds.
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200': { description: Service health }
+  /v1/identity/verify:
+    post:
+      summary: Verify identity (demo adapter only)
+      responses:
+        '200': { description: Demo verification result }
+        '503': { description: Adapter unavailable }
+  /v1/eligibility/evaluate:
+    post:
+      summary: Evaluate configured demo rule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subjectRef, countryCode, programCode]
+              properties:
+                subjectRef: { type: string }
+                countryCode: { type: string, minLength: 2, maxLength: 2 }
+                programCode: { type: string }
+      responses:
+        '200': { description: Simulation decision; legalEntitlement is always false }
+        '400': { description: Invalid request }
+        '403': { description: Identity not verified }
+  /v1/payments:
+    post:
+      summary: Create simulated payment intent; no funds move
+      responses:
+        '201': { description: Simulated intent, moneyMoved false }
+        '400': { description: Invalid request }
+        '409': { description: No demo decision }
+        '503': { description: Payment adapter unavailable }
+  /v1/transparency/summary:
+    get:
+      summary: Aggregate public demo statistics
+      responses:
+        '200': { description: No personal data returned }
