@@ -1,0 +1,6 @@
+export type PaymentRequest={paymentId:string;beneficiaryRef:string;amountMinor:number;currency:"EUR";idempotencyKey:string};
+export type PaymentResult={provider:string;providerReference:string;status:"SIMULATED"|"PENDING"|"ACCEPTED"|"REJECTED";moneyMoved:false;message:string};
+export interface PaymentRail{createPayment(input:PaymentRequest):Promise<PaymentResult>}
+/** Never moves funds. Production must fail closed until an approved PSP adapter exists. */
+export class MockPaymentRail implements PaymentRail{async createPayment(input:PaymentRequest):Promise<PaymentResult>{if(process.env.PAYMENT_ADAPTER!=="mock"||process.env.NODE_ENV==="production")throw new Error("Mock payment rail is forbidden in production");return{provider:"mock-sandbox",providerReference:"mock_"+input.paymentId,status:"SIMULATED",moneyMoved:false,message:"Simulation only: no Digital Euro, bank money or other funds were transferred."}}}
+export function getPaymentRail():PaymentRail{const adapter=process.env.PAYMENT_ADAPTER??"mock";if(adapter==="mock")return new MockPaymentRail();throw new Error(`Payment adapter '${adapter}' is not implemented. Production fails closed.`)}
