@@ -7,4 +7,4 @@
 5. Document API changes in OpenAPI and add migration notes.
 6. All contributions are submitted under AGPL-3.0-only.
 
-Run `pnpm test`, `pnpm lint`, and `pnpm typecheck` before opening a pull request.
+Run `pnpm test`, `pnpm lint`, and `pnpm build` before opening a pull request.
