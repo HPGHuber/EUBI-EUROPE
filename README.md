@@ -16,6 +16,10 @@ The MVP uses a **demo identity adapter**, **Germany demo eligibility policy**, a
 
 The ECB's digital euro project is separate from EUBI. EUBI will integrate only through an authorized PSP and officially documented interfaces if/when available. EUBI is not an ECB account provider, issuer, or payment service provider.
 
+## European collaboration
+
+The project is prepared for GitLab CI and publication metadata compatible with the European public-code ecosystem. The intended long-term destination is [code.europa.eu](https://code.europa.eu/), subject to EU Login registration, hosting eligibility and project/group access approval. Until an approved project exists there, this GitHub repository remains the canonical source of truth. See [the GitLab migration plan](docs/GITLAB-CODE-EUROPA-EU.md).
+
 ## Repository map
 - `apps/web` — citizen-facing mini-app
 - `apps/api` — API and policy orchestration
