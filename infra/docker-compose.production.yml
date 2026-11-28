@@ -1,0 +1,37 @@
+services:
+  web:
+    image: ${EUBI_WEB_IMAGE:?Set immutable image reference}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_BASE_URL: ${API_BASE_URL:?Set API URL}
+    networks: [edge, private]
+    depends_on: [api]
+  api:
+    image: ${EUBI_API_IMAGE:?Set immutable image reference}
+    restart: unless-stopped
+    env_file: [.env.production]
+    expose: ["3001"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge, private]
+    depends_on: [web, api]
+networks:
+  edge: {}
+  private:
+    internal: true
+volumes:
+  caddy_data: {}
+  caddy_config: {}
