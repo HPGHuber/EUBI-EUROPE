@@ -1,0 +1,44 @@
+publiccodeYmlVersion: "0.4"
+name: EUBI Europe
+url: https://code.europa.eu/
+landingURL: https://github.com/HPGHuber/EUBI-EUROPE
+softwareVersion: "0.2.0"
+releaseDate: "2026-11-28"
+platforms:
+  - web
+categories:
+  - digital-citizenship
+  - social-welfare
+  - identity-management
+  - digital-signature
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: Open-source reference architecture for privacy-preserving benefit delivery and PSP-neutral payment orchestration.
+    longDescription: >
+      EUBI Europe is an early-stage, simulation-only open-source reference
+      implementation exploring interoperable identity verification, versioned
+      eligibility rules, benefit case management and payment-provider adapters.
+      It does not create legal entitlements, issue money, provide payment
+      services, or connect to the Eurosystem Digital Euro infrastructure.
+  de:
+    shortDescription: Offene Referenzarchitektur für datensparsame Leistungsabwicklung und PSP-neutrale Zahlungsorchestrierung.
+    longDescription: >
+      EUBI Europe ist eine frühe Open-Source-Referenzimplementierung für
+      interoperable Identitätsprüfung, versionierte Anspruchsregeln,
+      Leistungsfallverwaltung und Zahlungsdienstleister-Adapter. Der aktuelle
+      Stand ist ausschließlich eine Simulation und begründet keine Ansprüche,
+      gibt kein Geld aus und bewegt keine echten Gelder.
+legal:
+  license: AGPL-3.0-only
+maintenance:
+  type: community
+  contacts:
+    - name: EUBI Europe maintainers
+      email: maintainers@example.org
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - de
