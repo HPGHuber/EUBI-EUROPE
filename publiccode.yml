@@ -34,9 +34,6 @@ legal:
   license: AGPL-3.0-only
 maintenance:
   type: community
-  contacts:
-    - name: EUBI Europe maintainers
-      email: maintainers@example.org
 localisation:
   localisationReady: true
   availableLanguages:
