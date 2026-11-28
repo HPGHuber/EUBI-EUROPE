@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 type Data=Record<string,any>;
-const API=process.env.NEXT_PUBLIC_EUBI_API_URL??"http://localhost:4000";
+const API=process.env.NEXT_PUBLIC_EUBI_API_URL??(process.env.NODE_ENV==="production"?"/api":"http://localhost:4000");
 export default function Home(){const[identity,setIdentity]=useState<Data|null>(null);const[decision,setDecision]=useState<Data|null>(null);const[payment,setPayment]=useState<Data|null>(null);const[busy,setBusy]=useState(false);const[error,setError]=useState("");
 async function call(path:string,body?:unknown){const response=await fetch(API+path,{method:body?"POST":"GET",headers:body?{"content-type":"application/json"}:{},body:body?JSON.stringify(body):undefined});const data=await response.json();if(!response.ok)throw new Error(data.message??data.error??"Request failed");return data}
 async function run(fn:()=>Promise<void>){setBusy(true);setError("");try{await fn()}catch(e){setError(String(e))}finally{setBusy(false)}}
