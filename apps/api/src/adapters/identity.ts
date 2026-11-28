@@ -1,0 +1,4 @@
+export type VerifiedIdentity={verified:boolean;assurance:"demo"|"substantial"|"high"|"unknown";countryCode?:string;subjectRef:string;claimsReleased:string[];adapter:string};
+export interface IdentityVerifier{verify(input:{presentation?:string;requestId?:string}):Promise<VerifiedIdentity>}
+/** Local-only adapter. No cryptographic proof is validated and no wallet is contacted. */
+export class DemoIdentityVerifier implements IdentityVerifier{async verify():Promise<VerifiedIdentity>{if(process.env.EUBI_DEMO_MODE!=="true")throw new Error("Demo identity verifier disabled outside EUBI_DEMO_MODE");return{verified:true,assurance:"demo",countryCode:"DE",subjectRef:"demo-subject-"+crypto.randomUUID(),claimsReleased:["age_over_18","country_code"],adapter:"demo-only"}}}
