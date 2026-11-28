@@ -2,15 +2,15 @@ services:
   web:
     image: ${EUBI_WEB_IMAGE:?Set immutable image reference}
     restart: unless-stopped
-    environment:
-      NODE_ENV: production
-      API_BASE_URL: ${API_BASE_URL:?Set API URL}
     networks: [edge, private]
     depends_on: [api]
   api:
     image: ${EUBI_API_IMAGE:?Set immutable image reference}
     restart: unless-stopped
     env_file: [.env.production]
+    environment:
+      PORT: "3001"
+      HOST: "0.0.0.0"
     expose: ["3001"]
     networks: [private]
     healthcheck:
@@ -21,6 +21,8 @@ services:
   caddy:
     image: caddy:2.10-alpine
     restart: unless-stopped
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set public host}
     ports: ["80:80", "443:443"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
