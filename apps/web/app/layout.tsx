@@ -6,4 +6,4 @@ export const metadata:Metadata={
   metadataBase:new URL("https://eubi.eu"),
   openGraph:{title:"EUBI EUROPE",description:"Open public infrastructure for a more inclusive, digital Europe.",type:"website"}
 };
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="de"><body>{children}</body></html>}
