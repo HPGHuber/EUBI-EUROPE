@@ -22,7 +22,7 @@ cs:{eyebrow:"OTEVŘENÁ DIGITÁLNÍ INFRASTRUKTURA PRO EVROPU",nav:["Vize","Jak 
 };
 
 export default function Home(){
-  const [lang,setLang]=useState("en");
+  const [lang,setLang]=useState("de");
   const t=copy[lang]??copy.en;
   useEffect(()=>{document.documentElement.lang=lang;},[lang]);
   return <main className="landing">
